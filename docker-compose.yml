@@ -1,0 +1,22 @@
+services:
+
+  backend:
+    build: ./backend
+    container_name: sheet-music-backend
+    volumes:
+      - pdf_output:/app/output
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: sheet-music-frontend
+    environment:
+      - BACKEND_URL=http://backend:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  pdf_output:
