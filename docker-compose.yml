@@ -1,10 +1,9 @@
 services:
-
   backend:
     build: ./backend
     container_name: sheet-music-backend
-    volumes:
-      - pdf_output:/app/output
+    environment:
+      - OUTPUT_DIR=/tmp/sheet-music
     restart: unless-stopped
 
   frontend:
@@ -17,6 +16,3 @@ services:
     depends_on:
       - backend
     restart: unless-stopped
-
-volumes:
-  pdf_output:

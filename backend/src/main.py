@@ -17,7 +17,7 @@ from pydantic import BaseModel
 
 from . import extract_sheet_music as extractor
 
-OUTPUT_DIR = Path("/app/output")
+OUTPUT_DIR = Path(os.getenv("OUTPUT_DIR", "/tmp/sheet-music"))
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 app = FastAPI(title="Sheet Music Extractor API")
